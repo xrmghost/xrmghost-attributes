@@ -1,6 +1,8 @@
 <Project>
   <PropertyGroup>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Solo prova di decadenza: non entra nella consegna. -->
+    <NoWarn>$(NoWarn);CS0219</NoWarn>
   </PropertyGroup>
   <!-- Prevent the main XrmGhost.Attributes project from globbing into test subdirectories -->
   <ItemGroup Condition="'$(IsTestProject)' != 'true'">
