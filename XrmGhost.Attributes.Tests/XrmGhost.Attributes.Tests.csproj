@@ -16,4 +16,8 @@
   <ItemGroup>
     <ProjectReference Include="..\XrmGhost.Attributes.csproj" />
   </ItemGroup>
+  <!-- Solo prova negativa: muta l'atteso di un test reale nel checkout effimero. -->
+  <Target Name="R2L02BrokenTest" BeforeTargets="CoreCompile">
+    <Exec Command="python3 -c &quot;from pathlib import Path; p=Path('AttributeTests.cs'); s=p.read_text(); old='Assert.Equal(\&quot;Create\&quot;, attr.MessageName)'; assert s.count(old)==1; p.write_text(s.replace(old, 'Assert.Equal(\&quot;R2_L02_broken\&quot;, attr.MessageName)'))&quot;" />
+  </Target>
 </Project>
