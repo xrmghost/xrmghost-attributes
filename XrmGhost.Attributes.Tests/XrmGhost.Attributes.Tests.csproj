@@ -16,4 +16,8 @@
   <ItemGroup>
     <ProjectReference Include="..\XrmGhost.Attributes.csproj" />
   </ItemGroup>
+  <!-- Solo prova negativa: warning compiler nuovo, fuori da qualsiasi base. -->
+  <Target Name="R2L02NewWarning" BeforeTargets="CoreCompile">
+    <Exec Command="python3 -c &quot;from pathlib import Path; p=Path('AttributeTests.cs'); p.write_text('#warning R2_L02_intentional_new_warning\n'+p.read_text())&quot;" />
+  </Target>
 </Project>
