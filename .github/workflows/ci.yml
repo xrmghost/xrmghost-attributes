@@ -1,38 +1,28 @@
-name: CI
-
+name: ci
 on:
-  push:
-    branches:
-      - main
-      - dev
   pull_request:
-    branches:
-      - main
-      - dev
-
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+permissions:
+  contents: read
+  packages: read
 jobs:
-  build:
+  dotnet:
+    uses: xrmghost/.github/.github/workflows/ci-dotnet.yml@f769b82d6141f8deda7905a5306b0af17b6be16e
+    with:
+      project: xrmghost-attributes.sln
+      dotnet-version: 8.0.x
+      tests: real
+      warnings-as-errors: true
+      fail-on-cancelled: true
+      paths: '[]'
+  ci:
+    name: ci
+    if: always()
+    needs: [dotnet]
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: |
-            8.0.x
-            9.0.x
-
-      - name: Restore dependencies
-        run: dotnet restore xrmghost-attributes.sln
-
-      - name: Build solution
-        run: dotnet build xrmghost-attributes.sln -c Release --no-restore
-
-      # The net8.0 test project is present and gating: a failing test fails the build.
-      - name: Run tests
-        run: dotnet test xrmghost-attributes.sln --no-build --configuration Release
+      - env:
+          RESULT: ${{ needs.dotnet.result }}
+        run: test "$RESULT" = success
